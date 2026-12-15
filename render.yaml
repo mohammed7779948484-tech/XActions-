@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: xactions-lightweight-mcp
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: XACTIONS_MCP_TOKEN
+        generateValue: true
